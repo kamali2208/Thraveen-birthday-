@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<title>Mama ❤️ Ammu — Our Love Universe</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(circle at 20% 10%,#47214f 0%,transparent 35%),
+    radial-gradient(circle at 90% 30%,#26143b 0%,transparent 35%),
+    linear-gradient(145deg,#09050d,#16091c,#08040d);
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ---------- BACKGROUND ---------- */
+
+.bg-heart{
+  position:fixed;
+  color:rgba(255,130,180,.10);
+  pointer-events:none;
+  animation:float 9s linear infinite;
+  z-index:0;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(110vh) rotate(0deg);
+    opacity:0;
+  }
+  15%{opacity:1}
+  100%{
+    transform:translateY(-15vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* ---------- LOADER ---------- */
+
+#loader{
+  position:fixed;
+  inset:0;
+  background:#09040d;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:1s;
+}
+
+.loader-heart{
+  font-size:75px;
+  animation:heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  25%{transform:scale(1.18)}
+  45%{transform:scale(1)}
+  65%{transform:scale(1.12)}
+}
+
+#loader p{
+  margin-top:20px;
+  color:#ffb7d9;
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+/* ---------- NAV ---------- */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  padding:12px 10px;
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  flex-wrap:wrap;
+  background:rgba(10,4,14,.75);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav button{
+  border:1px solid rgba(255,180,215,.25);
+  background:rgba(255,255,255,.06);
+  color:#ffd6e8;
+  border-radius:20px;
+  padding:7px 11px;
+  font-size:11px;
+  cursor:pointer;
+}
+
+nav button:hover{
+  background:rgba(255,120,180,.18);
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:100px 20px 60px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-inner{
+  max-width:850px;
+}
+
+.small-title{
+  letter-spacing:5px;
+  font-size:11px;
+  color:#e7a6c6;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-size:clamp(42px,11vw,90px);
+  line-height:.95;
+  margin-bottom:20px;
+}
+
+.hero h1 span{
+  color:#ff9bc7;
+}
+
+.hero p{
+  color:#d9c7d4;
+  line-height:1.8;
+  max-width:650px;
+  margin:auto;
+}
+
+.enter-btn{
+  margin-top:30px;
+  border:1px solid #ff9bc7;
+  background:linear-gradient(135deg,#ff6cae,#8f3c87);
+  color:#fff;
+  border-radius:30px;
+  padding:14px 28px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,90,170,.25);
+}
+
+/* ---------- SECTIONS ---------- */
+
+section{
+  position:relative;
+  z-index:1;
+  padding:80px 18px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.section-title{
+  text-align:center;
+  font-size:clamp(30px,7vw,50px);
+  margin-bottom:12px;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbb7c7;
+  max-width:700px;
+  margin:0 auto 35px;
+  line-height:1.7;
+}
+
+/* ---------- CARDS ---------- */
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+.glass{
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:24px;
+  padding:24px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.feature{
+  min-height:170px;
+}
+
+.feature-icon{
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.feature h3{
+  margin-bottom:8px;
+}
+
+.feature p{
+  color:#cbbdca;
+  line-height:1.6;
+  font-size:14px;
+}
+
+/* ---------- LOVE LETTER ---------- */
+
+.letter{
+  max-width:800px;
+  margin:auto;
+  line-height:2;
+  color:#eadce5;
+  font-size:16px;
+}
+
+.letter .signature{
+  margin-top:25px;
+  text-align:right;
+  color:#ff9bc7;
+  font-size:20px;
+}
+
+/* ---------- DNA ---------- */
+
+.dna-box{
+  max-width:700px;
+  margin:auto;
+  text-align:center;
+  padding:30px 20px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,160,210,.15);
+  border-radius:30px;
+  box-shadow:0 30px 100px rgba(0,0,0,.35);
+}
+
+.dna-scene{
+  height:320px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.dna{
+  width:150px;
+  height:260px;
+  position:relative;
+  transform:rotate(0deg);
+}
+
+.dna span{
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:#ff8fbd;
+  border-radius:50%;
+  left:50%;
+  margin-left:-6px;
+  box-shadow:0 0 15px #ff8fbd;
+}
+
+.dna .strand1,
+.dna .strand2{
+  position:absolute;
+  inset:0;
+}
+
+.dna .strand1{
+  border-left:3px solid #ff91c0;
+  border-radius:50%;
+  transform:translateX(-35px) rotateY(45deg);
+}
+
+.dna .strand2{
+  border-right:3px solid #a968ff;
+  border-radius:50%;
+  transform:translateX(35px) rotateY(-45deg);
+}
+
+.dna.working{
+  animation:dnaSpin 1.2s linear infinite;
+}
+
+@keyframes dnaSpin{
+  to{transform:rotateY(360deg)}
+}
+
+.scan-status{
+  min-height:25px;
+  color:#ffc2dc;
+  margin:15px 0;
+}
+
+.scan-btn{
+  border:0;
+  background:linear-gradient(135deg,#ff6fae,#713da0);
+  color:#fff;
+  padding:14px 28px;
+  border-radius:28px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.dna-result{
+  display:none;
+  margin-top:25px;
+  text-align:left;
+}
+
+.result-line{
+  margin:10px 0;
+}
+
+.result-line div{
+  height:8px;
+  background:rgba(255,255,255,.08);
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:6px;
+}
+
+.result-line i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff73ad,#c076ff);
+  border-radius:10px;
+  transition:2s;
+}
+
+.dna-final{
+  text-align:center;
+  margin-top:25px;
+  padding:20px;
+  border-radius:20px;
+  background:rgba(255,110,180,.08);
+  color:#ffd4e6;
+}
+
+/* ---------- 365 HEARTS ---------- */
+
+.hearts-area{
+  position:relative;
+  min-height:700px;
+  padding:25px 5px;
+  border-radius:35px;
+  background:
+    radial-gradient(circle at center,rgba(255,120,180,.09),transparent 65%),
+    rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+}
+
+.hearts-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  padding:18px;
+}
+
+.paper-heart{
+  width:52px;
+  height:46px;
+  border:0;
+  background:transparent;
+  position:relative;
+  cursor:pointer;
+  transform:rotate(var(--r));
+  transition:.25s;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.35));
+}
+
+.paper-heart:hover{
+  transform:rotate(0deg) scale(1.2);
+  z-index:5;
+}
+
+.paper-heart::before,
+.paper-heart::after{
+  content:"";
+  position:absolute;
+  top:5px;
+  width:28px;
+  height:38px;
+  border-radius:28px 28px 0 0;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.35),transparent 35%),
+    linear-gradient(135deg,#ffb2d1,#dc4f8e);
+}
+
+.paper-heart::before{
+  left:7px;
+  transform:rotate(-45deg);
+  transform-origin:0 100%;
+}
+
+.paper-heart::after{
+  right:7px;
+  transform:rotate(45deg);
+  transform-origin:100% 100%;
+}
+
+.paper-heart.completed{
+  filter:drop-shadow(0 0 10px rgba(255,120,190,.75));
+}
+
+.paper-heart.completed::before,
+.paper-heart.completed::after{
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.45),transparent 35%),
+    linear-gradient(135deg,#ffdfec,#ff6cab);
+}
+
+.heart-number{
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  top:16px;
+  color:#7a1949;
+  font-size:9px;
+  font-weight:bold;
+  pointer-events:none;
+}
+
+/* ---------- SCRATCH MODAL ---------- */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(4,2,7,.86);
+  backdrop-filter:blur(12px);
+  z-index:5000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.scratch-box{
+  width:min(430px,100%);
+  background:linear-gradient(145deg,#211022,#100812);
+  border:1px solid rgba(255,170,210,.22);
+  border-radius:30px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 30px 100px rgba(0,0,0,.6);
+  animation:pop .3s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.close{
+  float:right;
+  border:0;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.scratch-title{
+  clear:both;
+  padding-top:15px;
+  font-size:23px;
+}
+
+.scratch-sub{
+  color:#bdaaba;
+  font-size:12px;
+  margin:7px 0 18px;
+}
+
+.canvas-wrap{
+  width:100%;
+  aspect-ratio:1.6;
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  background:#ffe1ed;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.15);
+}
+
+#messageCanvas,
+#scratchCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.message-under{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  color:#751344;
+  font-weight:bold;
+  line-height:1.6;
+  font-size:16px;
+}
+
+.scratch-info{
+  margin-top:16px;
+  color:#e4cdd9;
+  font-size:12px;
+}
+
+.close-btn{
+  margin-top:18px;
+  border:1px solid rgba(255,170,210,.25);
+  background:#ff5d9f;
+  color:white;
+  padding:11px 24px;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+/* ---------- FINALE ---------- */
+
+.final-section{
+  text-align:center;
+  min-height:80vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.final-heart{
+  font-size:90px;
+  animation:heartbeat 1.4s infinite;
+}
+
+.final-section h2{
+  font-size:clamp(35px,8vw,70px);
+  margin:20px 0;
+}
+
+.final-section p{
+  color:#d9c4d2;
+  max-width:650px;
+  margin:auto;
+  line-height:1.9;
+}
+
+footer{
+  text-align:center;
+  color:#806e7b;
+  padding:30px;
+  font-size:11px;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:600px){
+
+  nav{
+    justify-content:flex-start;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+  }
+
+  nav button{
+    white-space:nowrap;
+  }
+
+  section{
+    padding:65px 13px;
+  }
+
+  .hearts-grid{
+    gap:5px;
+  }
+
+  .paper-heart{
+    width:43px;
+    height:39px;
+    transform:rotate(var(--r)) scale(.9);
+  }
+
+  .heart-number{
+    font-size:8px;
+    top:14px;
+  }
+
+  .dna-scene{
+    height:260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND HEARTS -->
+<div class="bg-heart" style="left:5%;animation-delay:0s;font-size:22px">♥</div>
+<div class="bg-heart" style="left:20%;animation-delay:3s;font-size:17px">♥</div>
+<div class="bg-heart" style="left:42%;animation-delay:6s;font-size:28px">♥</div>
+<div class="bg-heart" style="left:65%;animation-delay:2s;font-size:20px">♥</div>
+<div class="bg-heart" style="left:85%;animation-delay:5s;font-size:25px">♥</div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-heart">❤️</div>
+  <p>PREPARING MAMA'S SURPRISE...</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button onclick="go('home')">Home</button>
+  <button onclick="go('letter')">Letter</button>
+  <button onclick="go('dna')">Love DNA</button>
+  <button onclick="go('hearts')">365 Hearts</button>
+  <button onclick="go('finale')">Finale</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+
+    <div class="small-title">
+      A PRIVATE LITTLE UNIVERSE
+    </div>
+
+    <h1>
+      Mama <span>❤️</span><br>
+      Ammu
+    </h1>
+
+    <p>
+      This isn't just a birthday page.<br>
+      It's a tiny universe made specially for you —
+      filled with little surprises, hidden messages,
+      memories and pieces of my heart.
+    </p>
+
+    <button class="enter-btn" onclick="go('letter')">
+      ENTER OUR UNIVERSE ❤️
+    </button>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <h2 class="section-title">Inside Your Gift 🎁</h2>
+  <p class="section-sub">
+    Konjam explore pannunga Mama...
+    every section has something waiting for you. ❤️
+  </p>
+
+  <div class="card-grid">
+
+    <div class="glass feature">
+      <div class="feature-icon">💌</div>
+      <h3>Love Letter</h3>
+      <p>A small piece of everything I feel but don't always know how to say.</p>
+    </div>
+
+    <div class="glass feature">
+      <div class="feature-icon">🧬</div>
+      <h3>Love DNA</h3>
+      <p>Let's scientifically find out how dangerously compatible we are.</p>
+    </div>
+
+    <div class="glass feature">
+      <div class="feature-icon">❤️</div>
+      <h3>365 Little Hearts</h3>
+      <p>365 paper hearts. Every heart hides a tiny surprise.</p>
+    </div>
+
+    <div class="glass feature">
+      <div class="feature-icon">🎂</div>
+      <h3>Birthday Finale</h3>
+      <p>And one final message waiting at the end.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter">
+
+  <h2 class="section-title">A Letter For You 💌</h2>
+
+  <p class="section-sub">
+    Read this slowly, Mama.
+  </p>
+
+  <div class="glass letter">
+
+    Mama,
+
+    <br><br>
+
+    Sometimes I wonder how one person can become such a huge part
+    of another person's little world.
+
+    <br><br>
+
+    You became one of my favourite people,
+    one of my favourite conversations,
+    one of my favourite memories,
+    and somehow one of the easiest reasons for me to smile.
+
+    <br><br>
+
+    I don't want this birthday to be just another birthday wish.
+    I wanted to create something you could open,
+    explore and come back to whenever you wanted.
+
+    <br><br>
+
+    So every little heart here is just another tiny reminder:
+
+    <br><br>
+
+    <b>
+      You are loved.<br>
+      You are appreciated.<br>
+      You are remembered.<br>
+      And you are incredibly special to me.
+    </b>
+
+    <br><br>
+
+    Happy Birthday, Mama. ❤️
+
+    <div class="signature">
+      — Always, Ammu ❤️
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LOVE DNA -->
+<section id="dna">
+
+  <h2 class="section-title">Love DNA 🧬❤️</h2>
+
+  <p class="section-sub">
+    A completely scientific and definitely-not-biased compatibility test
+    for Mama & Ammu. 😌
+  </p>
+
+  <div class="dna-box">
+
+    <div class="dna-scene">
+
+      <div class="dna" id="dnaAnimation">
+        <div class="strand1"></div>
+        <div class="strand2"></div>
+
+        <span style="top:10%"></span>
+        <span style="top:25%"></span>
+        <span style="top:40%"></span>
+        <span style="top:55%"></span>
+        <span style="top:70%"></span>
+        <span style="top:85%"></span>
+      </div>
+
+    </div>
+
+    <div class="scan-status" id="scanStatus">
+      Ready to scan Mama + Ammu DNA...
+    </div>
+
+    <button class="scan-btn" id="scanBtn" onclick="scanDNA()">
+      🧬 START LOVE SCAN
+    </button>
+
+    <div class="dna-result" id="dnaResult">
+
+      <div class="result-line">
+        ❤️ Love Compatibility
+        <div><i data-width="100%"></i></div>
+      </div>
+
+      <div class="result-line">
+        🫂 Hug Compatibility
+        <div><i data-width="99%"></i></div>
+      </div>
+
+      <div class="result-line">
+        😂 Making Each Other Smile
+        <div><i data-width="98%"></i></div>
+      </div>
+
+      <div class="result-line">
+        🌙 Midnight Talk Compatibility
+        <div><i data-width="100%"></i></div>
+      </div>
+
+      <div class="result-line">
+        ♾️ Forever Potential
+        <div><i data-width="101%"></i></div>
+      </div>
+
+      <div class="dna-final">
+        <strong>DNA MATCH COMPLETE ❤️</strong>
+        <br><br>
+        Mama + Ammu
+        <br>
+        Compatibility: <b>♾️ TOO HIGH</b>
+        <br><br>
+        <small>
+          Scientific conclusion:
+          You two are officially too cute to separate from this experiment. 😂❤️
+        </small>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 365 HEARTS -->
+<section id="hearts">
+
+  <h2 class="section-title">365 Little Hearts ❤️</h2>
+
+  <p class="section-sub">
+    365 paper-cut hearts. Pick one, open it and scratch away the cover.
+    Every heart has a tiny message waiting for you.
+  </p>
+
+  <div class="hearts-area">
+
+    <div class="hearts-grid" id="heartsGrid"></div>
+
+  </div>
+
+</section>
+
+<!-- FINALE -->
+<section class="final-section" id="finale">
+
+  <div class="final-heart">❤️</div>
+
+  <h2>Happy Birthday, Mama</h2>
+
+  <p>
+    365 hearts were never enough to fit everything I wanted to say.
+
+    <br><br>
+
+    So whenever you find yourself missing me,
+    come back here and open another little heart.
+
+    <br><br>
+
+    And remember...
+
+    <br><br>
+
+    <b>
+      You are one of my favourite parts of this life.
+    </b>
+
+    <br><br>
+
+    No matter how many birthdays come,
+    I hope every new year gives us more reasons
+    to smile, laugh, annoy each other,
+    make memories and love a little more.
+
+    <br><br>
+
+    ❤️ Mama — from Ammu ❤️
+  </p>
+
+</section>
+
+<footer>
+  Made with too much love by Ammu ❤️
+</footer>
+
+
+<!-- SCRATCH MODAL -->
+
+<div class="modal" id="scratchModal">
+
+  <div class="scratch-box">
+
+    <button class="close" onclick="closeScratch()">×</button>
+
+    <div class="scratch-title" id="scratchTitle">
+      Heart #1 ❤️
+    </div>
+
+    <div class="scratch-sub">
+      Scratch the pink cover to reveal your message.
+    </div>
+
+    <div class="canvas-wrap">
+
+      <div class="message-under" id="messageUnder">
+        Your hidden message is waiting...
+      </div>
+
+      <canvas id="scratchCanvas"></canvas>
+
+    </div>
+
+    <div class="scratch-info" id="scratchInfo">
+      Scratch more to reveal the secret ❤️
+    </div>
+
+    <button class="close-btn" onclick="closeScratch()">
+      KEEP MY HEART ❤️
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* ---------- LOADER ---------- */
+
+window.addEventListener("load",()=>{
+
+  setTimeout(()=>{
+    document.getElementById("loader").style.opacity="0";
+
+    setTimeout(()=>{
+      document.getElementById("loader").style.display="none";
+    },1000);
+
+  },1200);
+
+});
+
+
+/* ---------- NAVIGATION ---------- */
+
+function go(id){
+
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+
+/* ---------- LOVE DNA ---------- */
+
+function scanDNA(){
+
+  const btn=document.getElementById("scanBtn");
+  const status=document.getElementById("scanStatus");
+  const dna=document.getElementById("dnaAnimation");
+  const result=document.getElementById("dnaResult");
+
+  btn.disabled=true;
+  dna.classList.add("working");
+  result.style.display="none";
+
+  const messages=[
+    "Collecting Mama DNA... 🧬",
+    "Collecting Ammu DNA... ❤️",
+    "Comparing smiles...",
+    "Checking emotional compatibility...",
+    "Calculating forever factor...",
+    "This is getting dangerously cute...",
+    "Finalising results..."
+  ];
+
+  let i=0;
+
+  const interval=setInterval(()=>{
+
+    status.textContent=messages[i];
+
+    i++;
+
+    if(i>=messages.length){
+
+      clearInterval(interval);
+
+      setTimeout(()=>{
+
+        dna.classList.remove("working");
+
+        status.textContent=
+          "Scan complete. The results are... suspiciously perfect. ❤️";
+
+        result.style.display="block";
+
+        document.querySelectorAll(".result-line i")
+          .forEach(bar=>{
+            bar.style.width=bar.dataset.width;
+          });
+
+        btn.textContent="SCAN COMPLETE ❤️";
+
+      },700);
+
+    }
+
+  },700);
+
+}
+
+
+/* ---------- 365 MESSAGES ---------- */
+
+const messagePool=[
+
+"Un smile enakku romba pidikkum. ❤️",
+
+"Nee happy-aa irundha enakkum automatically happy. 🥹",
+
+"Un voice kekkaradhu sometimes therapy madhiri irukkum. ❤️",
+
+"Unna tease panradhu en favourite hobby. 😂",
+
+"Nee special nu sollradhu easy... because you really are. ❤️",
+
+"One random hug from you can fix a whole bad day. 🫂",
+
+"Namma random conversations kooda memories aagidudhu.",
+
+"Un happiness always matters to me. ❤️",
+
+"Nee pesumbodhu sometimes time epdi pogudhu nu theriyadhu.",
+
+"Un smile-ku naan fan. Official-aa. 😌❤️",
+
+"Sometimes I just feel lucky that I know you.",
+
+"Unakku oru peaceful day kidaikanum nu always wish pannuven.",
+
+"Nee tired-aa irundha konjam rest eduthuko, okay? 🫂",
+
+"Un dreams ellam beautiful-aa nadakkanum.",
+
+"Namma future-la innum neraya memories create pannanum. ❤️",
+
+"Nee sirikkara reason-aa irukka mudinja, that's enough for me.",
+
+"Unakku enna sollanum nu theriyama irundhaalum, naan listen pannuven.",
+
+"Small moments with you are never really small.",
+
+"Un presence itself is a comfort.",
+
+"One day namma indha moments-a remember panni sirippom. ❤️",
+
+"Nee deserve panra happiness unakku full-aa kidaikanum.",
+
+"Unna appreciate panna reasons count panna mudiyadhu.",
+
+"Sometimes you're annoying... but you're still my favourite. 😂❤️",
+
+"Un kooda pesina ordinary day kooda special aagidum.",
+
+"Your existence is one of my favourite things.",
+
+"Namma inside jokes-ku separate museum venum. 😂",
+
+"Un happiness-ku oru tiny reason-aa irukka mudinja super.",
+
+"Nee deserve panra love always honest-aa irukkanum.",
+
+"Un silence kooda sometimes something sollum.",
+
+"Un feelings matter. Always.",
+
+"Un dreams pathi pesumbodhu un eyes-la irukkura excitement cute-aa irukkum.",
+
+"Life busy aanaalum little moments save pannikanum. ❤️",
+
+"Unakku oru huge virtual hug. 🫂",
+
+"Nee alone-aa feel pannina, indha little heart open pannadhu remember pannu.",
+
+"One day, more photos. More laughs. More memories.",
+
+"Your birthday deserves more than just one message.",
+
+"Nee smile panna naan konjam extra effort edukka ready. ❤️",
+
+"Sometimes the simplest memories become the most precious.",
+
+"Unakku good things happen aaganum. Always.",
+
+"You're one of those people who make life warmer.",
+
+"One tiny heart for one huge place in my heart. ❤️",
+
+"Unna admire panna reasons daily increase aagudhu.",
+
+"Never forget that you are appreciated.",
+
+"Your happiness is worth celebrating.",
+
+"Unakku peace, happiness and lots of reasons to smile. ❤️",
+
+"Namma story-la innum neraya pages remaining.",
+
+"One day at a time. One memory at a time.",
+
+"Unna pathi pesumbodhu enakku smile varudhu. That's enough proof. 😂❤️",
+
+"You're not just a memory. You're a whole collection of them.",
+
+"Un kooda spend pannura time always precious.",
+
+"Sometimes I don't need words. Your presence is enough.",
+
+"Keep smiling, Mama. It suits you. ❤️",
+
+"One secret: I still get happy seeing your name.",
+
+"Unakku surprise panna chances kedaicha naan miss panna maaten. 😂",
+
+"Some people become memories. Some become home. ❤️",
+
+"Unakku always the softest corner of my heart.",
+
+"365 hearts-la idhu one small one... but feeling big. ❤️",
+
+"You're worth remembering on ordinary days too.",
+
+"Never underestimate how much your little actions mean.",
+
+"One day we'll have even more stories to tell.",
+
+"Un kooda laugh panna moments priceless.",
+
+"Your happiness looks good on you. ❤️",
+
+"Keep being you. That's the version I adore.",
+
+"One more heart, one more reason to smile.",
+
+"Unakku good morning wishes and good night thoughts renduume reserved. 😂❤️",
+
+"Sometimes I wish memories could be paused.",
+
+"Some moments deserve forever replay.",
+
+"Unakku oru peaceful hug from Ammu. 🫂",
+
+"Your smile = instant mood upgrade.",
+
+"One little reminder: you're loved.",
+
+"Don't forget to celebrate yourself too.",
+
+"You're doing better than you think.",
+
+"Take care of yourself, Mama. ❤️",
+
+"One day, we'll look back and say: wow, we made so many memories.",
+
+"Your presence makes ordinary moments feel less ordinary.",
+
+"You're worth every sweet little surprise.",
+
+"One heart for every tiny reason I adore you.",
+
+"Your laugh deserves its own soundtrack. 😂",
+
+"Keep that smile safe.",
+
+"Somewhere between conversations and memories, you became very special.",
+
+"Unna miss panna indha heart open panniko. ❤️",
+
+"One virtual forehead kiss. 😌❤️",
+
+"One virtual hug. 🫂",
+
+"One imaginary chocolate for you. 🍫",
+
+"One imaginary birthday cake slice for you. 🎂",
+
+"One song dedication waiting in my heart. 🎧",
+
+"One promise to keep making memories.",
+
+"One wish: your next year should be beautiful.",
+
+"One hope: more reasons for both of us to smile.",
+
+"One thought: you're genuinely precious.",
+
+"One truth: I care about you.",
+
+"One secret: this heart was made especially for you. ❤️",
+
+"One final thing: Happy Birthday, Mama. 🥹❤️"
+
+];
+
+
+/* ---------- CREATE 365 HEARTS ---------- */
+
+const heartsGrid=document.getElementById("heartsGrid");
+
+for(let i=1;i<=365;i++){
+
+  const heart=document.createElement("button");
+
+  heart.className="paper-heart";
+
+  heart.style.setProperty(
+    "--r",
+    ((Math.random()*18)-9).toFixed(2)+"deg"
+  );
+
+  heart.innerHTML=
+    `<span class="heart-number">${i}</span>`;
+
+  heart.addEventListener("click",()=>openScratch(i,heart));
+
+  heartsGrid.appendChild(heart);
+
+}
+
+
+/* ---------- GET MESSAGE ---------- */
+
+function getMessage(number){
+
+  /*
+    Repeats naturally if 365 unique messages
+    are not supplied. The displayed number still
+    remains unique.
+  */
+
+  return messagePool[(number-1)%messagePool.length];
+
+}
+
+
+/* ---------- SCRATCH ---------- */
+
+let currentHeart=null;
+let canvas=null;
+let ctx=null;
+let scratching=false;
+let scratchPoints=0;
+let revealed=false;
+
+function openScratch(number,heart){
+
+  currentHeart=heart;
+
+  document.getElementById("scratchTitle").textContent=
+    "Heart #"+number+" ❤️";
+
+  document.getElementById("messageUnder").textContent=
+    getMessage(number);
+
+  document.getElementById("scratchInfo").textContent=
+    "Scratch more to reveal the secret ❤️";
+
+  document.getElementById("scratchModal")
+    .classList.add("show");
+
+  setupCanvas();
+
+}
+
+
+function setupCanvas(){
+
+  canvas=document.getElementById("scratchCanvas");
+
+  const rect=canvas.getBoundingClientRect();
+
+  const ratio=window.devicePixelRatio || 1;
+
+  canvas.width=rect.width*ratio;
+  canvas.height=rect.height*ratio;
+
+  ctx=canvas.getContext("2d");
+
+  ctx.scale(ratio,ratio);
+
+  const w=rect.width;
+  const h=rect.height;
+
+  /* Scratch cover */
+
+  const gradient=ctx.createLinearGradient(0,0,w,h);
+
+  gradient.addColorStop(0,"#f7a4c5");
+  gradient.addColorStop(.5,"#d96d9b");
+  gradient.addColorStop(1,"#9f4777");
+
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,w,h);
+
+  /* Paper texture */
+
+  for(let i=0;i<900;i++){
+
+    ctx.fillStyle=
+      "rgba(255,255,255,"+(Math.random()*.10)+")";
+
+    ctx.fillRect(
+      Math.random()*w,
+      Math.random()*h,
+      1,
+      1
+    );
+
+  }
+
+  ctx.fillStyle="rgba(255,255,255,.9)";
+  ctx.font="bold 18px Georgia";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+
+  ctx.fillText(
+    "SCRATCH ME ❤️",
+    w/2,
+    h/2
+  );
+
+  canvas.style.touchAction="none";
+
+  canvas.onpointerdown=startScratch;
+  canvas.onpointermove=moveScratch;
+  canvas.onpointerup=endScratch;
+  canvas.onpointercancel=endScratch;
+  canvas.onpointerleave=endScratch;
+
+  scratchPoints=0;
+  revealed=false;
+}
+
+
+function startScratch(e){
+
+  scratching=true;
+
+  scratch(e);
+}
+
+
+function moveScratch(e){
+
+  if(!scratching)return;
+
+  scratch(e);
+
+}
+
+
+function endScratch(){
+
+  scratching=false;
+
+}
+
+
+function scratch(e){
+
+  if(revealed)return;
+
+  const rect=canvas.getBoundingClientRect();
+
+  const x=e.clientX-rect.left;
+  const y=e.clientY-rect.top;
+
+  ctx.globalCompositeOperation="destination-out";
+
+  ctx.beginPath();
+
+  ctx.arc(x,y,22,0,Math.PI*2);
+
+  ctx.fill();
+
+  scratchPoints++;
+
+  if(scratchPoints%12===0){
+
+    checkScratch();
+
+  }
+
+}
+
+
+function checkScratch(){
+
+  const rect=canvas.getBoundingClientRect();
+
+  let data;
+
+  try{
+
+    data=ctx.getImageData(
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    ).data;
+
+  }catch(err){
+    return;
+  }
+
+  let transparent=0;
+  let total=0;
+
+  for(let i=3;i<data.length;i+=16){
+
+    total++;
+
+    if(data[i]<80){
+      transparent++;
+    }
+
+  }
+
+  const percent=(transparent/total)*100;
+
+  if(percent>48){
+
+    revealScratch();
+
+  }
+
+}
+
+
+function revealScratch(){
+
+  if(revealed)return;
+
+  revealed=true;
+
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  document.getElementById("scratchInfo").textContent=
+    "You found it! ❤️";
+
+  if(currentHeart){
+
+    currentHeart.classList.add("completed");
+
+  }
+
+  createMiniHearts();
+
+}
+
+
+function createMiniHearts(){
+
+  for(let i=0;i<12;i++){
+
+    const h=document.createElement("div");
+
+    h.textContent="❤️";
+
+    h.style.position="fixed";
+    h.style.left=(40+Math.random()*20)+"%";
+    h.style.top="55%";
+    h.style.zIndex="6000";
+    h.style.pointerEvents="none";
+    h.style.fontSize=(12+Math.random()*18)+"px";
+    h.style.transition="1.5s";
+
+    document.body.appendChild(h);
+
+    requestAnimationFrame(()=>{
+
+      h.style.transform=
+        `translate(${(Math.random()-.5)*180}px,-${80+Math.random()*180}px) scale(.4)`;
+
+      h.style.opacity="0";
+
+    });
+
+    setTimeout(()=>h.remove(),1600);
+
+  }
+
+}
+
+
+function closeScratch(){
+
+  document.getElementById("scratchModal")
+    .classList.remove("show");
+
+}
+
+
+/* ---------- CLOSE OUTSIDE ---------- */
+
+document.getElementById("scratchModal")
+  .addEventListener("click",(e)=>{
+
+    if(e.target.id==="scratchModal"){
+      closeScratch();
+    }
+
+  });
+
+
+/* ---------- ESC KEY ---------- */
+
+document.addEventListener("keydown",(e)=>{
+
+  if(e.key==="Escape"){
+    closeScratch();
+  }
+
+});
+
+</script>
+
+</body>
+  </html>
